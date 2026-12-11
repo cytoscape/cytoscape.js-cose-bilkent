@@ -3,13 +3,22 @@
   "version": "4.0.0",
   "description": "The CoSE layout for Cytoscape.js by Bilkent with enhanced compound node placement",
   "main": "cytoscape-cose-bilkent.js",
+  "exports": {
+    ".": {
+      "import": "./cytoscape-cose-bilkent.mjs",
+      "require": "./cytoscape-cose-bilkent.js",
+      "default": "./cytoscape-cose-bilkent.js"
+    },
+    "./package.json": "./package.json",
+    "./*": "./*"
+  },
   "scripts": {
     "postpublish": "run-s gh-pages",
     "gh-pages": "gh-pages -d pages",
     "copyright": "update license",
     "lint": "eslint src",
-    "build": "cross-env NODE_ENV=production webpack",
-    "build:min": "cross-env NODE_ENV=production MIN=true webpack",
+    "build": "cross-env NODE_ENV=production webpack && rollup -c",
+    "build:min": "cross-env NODE_ENV=production MIN=true webpack && rollup -c",
     "build:release": "run-s build copyright",
     "watch": "webpack --progress --watch",
     "dev": "webpack-dev-server --open",
@@ -29,9 +38,11 @@
   },
   "homepage": "https://github.com/cytoscape/cytoscape.js-cose-bilkent",
   "devDependencies": {
-    "babel-core": "^6.24.1",
-    "babel-loader": "^7.1.4",
-    "babel-preset-env": "^1.5.1",
+    "@babel/core": "^7.29.17",
+    "@babel/preset-env": "^7.29.17",
+    "@rollup/plugin-babel": "^6.1.0",
+    "@rollup/plugin-commonjs": "^29.1.0",
+    "babel-loader": "^9.2.1",
     "camelcase": "^6.2.0",
     "chai": "4.0.2",
     "cpy-cli": "^3.1.1",
@@ -41,6 +52,7 @@
     "mocha": "8.4.0",
     "npm-run-all": "^4.1.2",
     "rimraf": "^3.0.2",
+    "rollup": "^4.70.0",
     "update": "^0.7.4",
     "updater-license": "^1.0.0",
     "webpack": "^5.37.0",
