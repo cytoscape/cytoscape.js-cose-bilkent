@@ -39,6 +39,8 @@ import coseBilkent from 'cytoscape-cose-bilkent';
 cytoscape.use( coseBilkent );
 ```
 
+In tools that support the `exports` field of `package.json` (Node, webpack 5, Rollup, esbuild, Vite), `import` gets the ES module build, `cytoscape-cose-bilkent.mjs`. `require()`, AMD and tools that ignore `exports`, such as webpack 4, keep getting the UMD build, `cytoscape-cose-bilkent.js`. Import the default export as shown above: with the ES module build, `import * as coseBilkent from 'cytoscape-cose-bilkent'` gives the module namespace, which `cytoscape.use()` can't call.
+
 CommonJS require:
 
 ```js
@@ -149,9 +151,9 @@ var defaultOptions = {
 ## Build targets
 
 * `npm run test` : Run Mocha tests in `./test`
-* `npm run build` : Build `./src/**` into `cytoscape-cose-bilkent.js`
-* `npm run watch` : Automatically build on changes with live reloading (N.b. you must already have an HTTP server running)
-* `npm run dev` : Automatically build on changes with live reloading with webpack dev server
+* `npm run build` : Build `./src/**` into `cytoscape-cose-bilkent.js` (UMD) and `cytoscape-cose-bilkent.mjs` (ES module)
+* `npm run watch` : Automatically build on changes with live reloading (N.b. you must already have an HTTP server running). Rebuilds only `cytoscape-cose-bilkent.js`; run `npm run build` before committing.
+* `npm run dev` : Automatically build on changes with live reloading with webpack dev server. Rebuilds only `cytoscape-cose-bilkent.js`.
 * `npm run lint` : Run eslint on the source
 
 N.b. all builds use babel, so modern ES features can be used in the `src`.
